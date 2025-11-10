@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ellty Test</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 100%;
+      background: #FFC107;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="item">
+      <span>All pages</span>
+      <input type="checkbox" id="all">
+    </div>
+    <div class="item"><span>Page 1</span><input type="checkbox" class="page"></div>
+    <div class="item"><span>Page 2</span><input type="checkbox" class="page"></div>
+    <div class="item"><span>Page 3</span><input type="checkbox" class="page"></div>
+    <div class="item"><span>Page 4</span><input type="checkbox" class="page"></div>
+    <hr>
+    <button>Done</button>
+  </div>
+
+  <script>
+    const all = document.getElementById('all');
+    const pages = document.querySelectorAll('.page');
+    all.addEventListener('change', () => {
+      pages.forEach(p => p.checked = all.checked);
+    });
+  </script>
+</body>
+
+</html>
